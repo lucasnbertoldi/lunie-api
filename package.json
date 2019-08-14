@@ -1,0 +1,20 @@
+{
+  "name": "lunie-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://lucasnbertoldi@gitlab.com/lunie-service/lunie-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://gitlab.com/lunie-service/lunie-api/issues"
+  },
+  "homepage": "https://gitlab.com/lunie-service/lunie-api#README"
+}
