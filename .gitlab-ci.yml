@@ -8,5 +8,4 @@ test:
   image: node:8
   script:
     - npm i
-    - npm install -g ts-node
     - npm test

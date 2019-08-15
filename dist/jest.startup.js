@@ -11,13 +11,11 @@ require("jest");
 const jestCli = __importStar(require("jest-cli"));
 const server_1 = require("./src/server/server");
 const environment_1 = require("./src/common/environment");
+const global_1 = require("./src/test/global");
 let server;
-let serverAPPPort = global.serverAPPPort;
-let serverAPIPort = global.serverAPIPort;
-let address = global.address;
 const beforeAllTests = () => {
-    environment_1.environment.serverApi.port = 3001;
-    environment_1.environment.serverApp.port = 3002;
+    environment_1.environment.serverApi.port = global_1.getGlobalVariable("serverAPIPort");
+    environment_1.environment.serverApp.port = global_1.getGlobalVariable("serverAPPPort");
     server = new server_1.Server();
     return server.bootstrap();
 };

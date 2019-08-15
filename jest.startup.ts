@@ -2,14 +2,13 @@ import "jest"
 import * as jestCli from "jest-cli";
 import { Server } from "./src/server/server";
 import { environment } from "./src/common/environment";
+import { getGlobalVariable } from "./src/test/global";
 
 let server: Server;
-let serverAPPPort: number = (<any>global).serverAPPPort;
-let serverAPIPort: number = (<any>global).serverAPIPort;
-let address: number = (<any>global).address;
+
 const beforeAllTests = () => {
-    environment.serverApi.port = 3001;
-    environment.serverApp.port = 3002;
+    environment.serverApi.port = getGlobalVariable("serverAPIPort");
+    environment.serverApp.port = getGlobalVariable("serverAPPPort");
     server = new Server();
     return server.bootstrap();
 }
@@ -25,3 +24,5 @@ beforeAllTests()
         console.error(error);
         process.exit(1);
     });
+
+
