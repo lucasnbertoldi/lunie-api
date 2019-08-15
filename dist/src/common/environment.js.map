@@ -1,0 +1,1 @@
+{"version":3,"file":"environment.js","sourceRoot":"","sources":["../../../src/common/environment.ts"],"names":[],"mappings":";;AAAa,QAAA,WAAW,GAAG;IACvB,OAAO,EAAE,mBAAmB;IAC5B,SAAS,EAAE,EAAE,IAAI,EAAE,OAAO,CAAC,GAAG,CAAC,eAAe,IAAI,IAAI,EAAE;IACxD,SAAS,EAAE,EAAE,IAAI,EAAE,OAAO,CAAC,GAAG,CAAC,eAAe,IAAI,EAAE,EAAE;CACzD,CAAA"}
