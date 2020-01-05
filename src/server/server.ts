@@ -3,6 +3,11 @@ import { ServerAPI } from "./server-api";
 import { ServerWebSocket } from "./server-web-socket";
 
 export class Server {
+
+    constructor() {
+
+    }
+
     serverAPP: ServerAPP = new ServerAPP();
     serverAPI: ServerAPI = new ServerAPI();
     serverWebSocket: ServerWebSocket = new ServerWebSocket();
