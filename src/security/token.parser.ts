@@ -29,7 +29,7 @@ export const extractToken: (authorization: string) => string = (authorization: s
     return token;
 }
 
-function applyBearer(req: restify.Request, next): (error, decoded) => void {
+function applyBearer(req, next): (error, decoded) => void {
     return (error, decoder) => {
         if (decoder) {
             let user: User = UserService.instance.getUserByLogin(decoder.sub);
