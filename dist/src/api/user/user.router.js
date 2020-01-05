@@ -1,0 +1,44 @@
+"use strict";
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (Object.hasOwnProperty.call(mod, k)) result[k] = mod[k];
+    result["default"] = mod;
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const router_1 = require("../../common/router");
+const user_service_1 = require("./user.service");
+const environment_1 = require("../../common/environment");
+const restify_errors_1 = require("restify-errors");
+const jwt = __importStar(require("jsonwebtoken"));
+class UserRouter extends router_1.Router {
+    constructor() {
+        super("/user/");
+    }
+    applyRoutes(application) {
+        application.post(`${this.basePath}login`, (req, resp, next) => {
+            let login = req.body.login;
+            let password = req.body.password;
+            let user = user_service_1.UserService.instance.getUserByLogin(login);
+            if (user) {
+                if (user_service_1.UserService.instance.isAuthorized(login, password)) {
+                    let token = jwt.sign({ iss: 'lunie-api', sub: login }, environment_1.environment.security.apiSecret);
+                    token = "Bearer " + token;
+                    resp.json({ login, accessToken: token });
+                    user_service_1.UserService.instance.logginUser(user, token);
+                    next();
+                }
+                else {
+                    return next(new restify_errors_1.NotAuthorizedError("A senha de " + login + " não é essa!"));
+                }
+            }
+            else {
+                return next(new restify_errors_1.NotAuthorizedError("O usuário " + login + " não existe!"));
+            }
+        });
+    }
+}
+UserRouter.instance = new UserRouter();
+exports.UserRouter = UserRouter;
+//# sourceMappingURL=user.router.js.map

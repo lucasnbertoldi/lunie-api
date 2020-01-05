@@ -1,5 +1,12 @@
 export const environment = {
     address: "http://localhost:",
     serverApi: { port: process.env.SERVER_API_PORT || 3000 },
-    serverApp: { port: process.env.SERVER_APP_PORT || 80 }
+    serverWebSocket: { port: process.env.SERVER_WEB_SOCKET_PORT || 3001 },
+    serverApp: { port: process.env.SERVER_APP_PORT || 80 },
+    fileConfig: process.env.CONFIG_FILE || 'config/config.json',
+    security: {
+        saltRounds: process.env.SALT_ROUNDS || 10,
+        masterUserLogin: process.env.MASTER_USER_LOGIN || 'lunie',
+        apiSecret: process.env.API_SECRET || "sO&rH2tRwj5L"
+    }
 }

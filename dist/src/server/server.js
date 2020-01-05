@@ -10,10 +10,12 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 const server_app_1 = require("./server-app");
 const server_api_1 = require("./server-api");
+const server_web_socket_1 = require("./server-web-socket");
 class Server {
     constructor() {
         this.serverAPP = new server_app_1.ServerAPP();
         this.serverAPI = new server_api_1.ServerAPI();
+        this.serverWebSocket = new server_web_socket_1.ServerWebSocket();
     }
     bootstrap() {
         return __awaiter(this, void 0, void 0, function* () {
@@ -21,6 +23,8 @@ class Server {
             console.log("Server APP is listening on ", this.serverAPP.application.address());
             yield this.serverAPI.bootstrap();
             console.log("Server API is listening on ", this.serverAPI.application.address());
+            yield this.serverWebSocket.bootstrap();
+            console.log("Server WEB-Socket is listening on ", this.serverWebSocket.application.address());
         });
     }
     shutDown() {
@@ -28,6 +32,9 @@ class Server {
             console.log("Server API is offline");
             return this.serverAPP.shutDown().then(() => {
                 console.log("Server APP is offline");
+                return this.serverWebSocket.shutDown().then(() => {
+                    console.log("Server WebSocket is offline");
+                });
             });
         });
     }
