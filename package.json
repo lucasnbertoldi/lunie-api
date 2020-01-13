@@ -34,6 +34,8 @@
     "restify": "^8.4.0",
     "restify-cors-middleware": "^1.1.1",
     "restify-errors": "5.0.0",
+    "robotjs": "^0.6.0",
+    "rxjs": "^6.5.4",
     "socket.io": "^2.3.0"
   },
   "devDependencies": {

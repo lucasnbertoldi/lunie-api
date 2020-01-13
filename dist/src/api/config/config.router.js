@@ -22,6 +22,16 @@ class ConfigRouter extends router_1.Router {
                 next(err);
             }
         });
+        application.post(this.basePath + "master-user", (req, resp, next) => {
+            try {
+                user_service_1.UserService.instance.updateMasterUser(req.body.oldPassword, req.body.newPassword);
+                resp.json(config_service_1.ConfigService.instance.getConfig());
+                next(false);
+            }
+            catch (err) {
+                next(err);
+            }
+        });
     }
 }
 ConfigRouter.instance = new ConfigRouter();

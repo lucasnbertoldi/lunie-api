@@ -1,9 +1,9 @@
 import "jest"
 import * as jestCli from "jest-cli";
-import { Server } from "./src/server/server";
 import { environment } from "./src/common/environment";
 import { getGlobalVariable } from "./src/test/global";
 import * as fs from 'fs';
+import { Server } from "./src/server/server";
 
 let server: Server;
 

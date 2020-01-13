@@ -8,6 +8,8 @@ const environment_1 = require("../common/environment");
 const socket_io_1 = __importDefault(require("socket.io"));
 const sound_router_1 = require("../api/sound/sound.router");
 const user_service_1 = require("../api/user/user.service");
+const mouse_router_1 = require("../api/mouse/mouse.router");
+const keyboard_router_1 = require("../api/keyboard/keyboard.router");
 class ServerWebSocket {
     constructor() {
         this.conectionList = [];
@@ -20,12 +22,12 @@ class ServerWebSocket {
                 this.webSocket.sockets.on('connection', (socket) => {
                     this.conectionList.push(socket);
                     sound_router_1.SoundRouter.instance.appyEvents(socket);
-                    console.log("conectou");
+                    mouse_router_1.MouseRouter.instance.appyEvents(socket);
+                    keyboard_router_1.KeyboardRouter.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         user_service_1.UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });
                     socket.on('disconnect', () => {
-                        console.log("disconectou");
                         this.conectionList.splice(this.conectionList.indexOf(socket), 1);
                     });
                 });

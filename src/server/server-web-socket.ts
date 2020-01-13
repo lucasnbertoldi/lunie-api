@@ -6,6 +6,8 @@ import { Status } from "../api/status/status.model";
 import { StatusService } from "../api/status/status.service";
 import { SoundRouter } from "../api/sound/sound.router";
 import { UserService } from "../api/user/user.service";
+import { MouseRouter } from "../api/mouse/mouse.router";
+import { KeyboardRouter } from "../api/keyboard/keyboard.router";
 
 export class ServerWebSocket {
 
@@ -14,7 +16,7 @@ export class ServerWebSocket {
 
     conectionList: SocketIO.Socket[] = [];
 
-    private initServer(): Promise<void> {
+    private initServer(): Promise<void> { 
         return new Promise((resolve, reject) => {
             try {
                 this.application = createServer();
@@ -22,12 +24,12 @@ export class ServerWebSocket {
                 this.webSocket.sockets.on('connection', (socket) => {
                     this.conectionList.push(socket);
                     SoundRouter.instance.appyEvents(socket);
-                    console.log("conectou");
+                    MouseRouter.instance.appyEvents(socket);
+                    KeyboardRouter.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });
                     socket.on('disconnect', () => {
-                        console.log("disconectou");
                         this.conectionList.splice(this.conectionList.indexOf(socket), 1);
                     });
                 });

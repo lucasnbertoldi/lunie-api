@@ -19,6 +19,17 @@ class UserService {
     constructor() {
         this.logedUserList = [];
     }
+    updateMasterUser(oldPassword, newPassword) {
+        if (UserService.instance.isAuthorized('lunie', oldPassword)) {
+            let user = new user_model_1.User();
+            user.login = "lunie";
+            user.password = newPassword;
+            this.saveUser(user);
+        }
+        else {
+            throw new restify_errors_1.BadRequestError("A minha senha mestre não tá correta. Tenta digitar de novo.");
+        }
+    }
     saveMasterUser(password) {
         let user = new user_model_1.User();
         user.login = environment_1.environment.security.masterUserLogin;

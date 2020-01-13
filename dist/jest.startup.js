@@ -9,10 +9,10 @@ var __importStar = (this && this.__importStar) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 require("jest");
 const jestCli = __importStar(require("jest-cli"));
-const server_1 = require("./src/server/server");
 const environment_1 = require("./src/common/environment");
 const global_1 = require("./src/test/global");
 const fs = __importStar(require("fs"));
+const server_1 = require("./src/server/server");
 let server;
 const beforeAllTests = () => {
     environment_1.environment.serverApi.port = global_1.getGlobalVariable("serverAPIPort");

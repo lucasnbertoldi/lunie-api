@@ -12,6 +12,7 @@ const user_service_1 = require("./user.service");
 const environment_1 = require("../../common/environment");
 const restify_errors_1 = require("restify-errors");
 const jwt = __importStar(require("jsonwebtoken"));
+const authz_handler_1 = require("../../security/authz.handler");
 class UserRouter extends router_1.Router {
     constructor() {
         super("/user/");
@@ -37,6 +38,19 @@ class UserRouter extends router_1.Router {
                 return next(new restify_errors_1.NotAuthorizedError("O usuário " + login + " não existe!"));
             }
         });
+        application.post(`${this.basePath}update-token`, [authz_handler_1.authorize('master'), (req, resp, next) => {
+                let login = req.body.login;
+                let token = req.body.token;
+                let user = user_service_1.UserService.instance.getUserByLogin(login);
+                if (user) {
+                    user_service_1.UserService.instance.logginUser(user, token);
+                    resp.json({ ok: "ok" });
+                    next();
+                }
+                else {
+                    return next(new restify_errors_1.NotAuthorizedError("O usuário " + login + " não existe!"));
+                }
+            }]);
     }
 }
 UserRouter.instance = new UserRouter();

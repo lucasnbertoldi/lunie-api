@@ -18,6 +18,17 @@ export class UserService {
 
     }
 
+    public updateMasterUser(oldPassword: string, newPassword: string): void {
+        if (UserService.instance.isAuthorized('lunie', oldPassword)) {
+            let user: User = new User();
+            user.login = "lunie";
+            user.password = newPassword;
+            this.saveUser(user);
+        } else {
+            throw new BadRequestError("A minha senha mestre não tá correta. Tenta digitar de novo.");
+        }
+    }
+
     public saveMasterUser(password: string): void {
         let user: User = new User();
         user.login = environment.security.masterUserLogin;

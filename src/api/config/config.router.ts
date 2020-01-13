@@ -25,5 +25,15 @@ export class ConfigRouter extends Router {
             }
 
         });
+        application.post(this.basePath + "master-user", (req, resp, next) => {
+            try {
+                UserService.instance.updateMasterUser(req.body.oldPassword, req.body.newPassword);
+                resp.json(ConfigService.instance.getConfig());
+                next(false);
+            } catch (err) {
+                next(err);
+            }
+
+        });
     }
 }
