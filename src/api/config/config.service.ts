@@ -1,6 +1,8 @@
 import * as fs from 'fs';
 import { Config } from './config.model';
 import { environment } from '../../common/environment';
+import * as os from "os";
+import { logger } from '../../common/logger';
 
 export class ConfigService {
 
@@ -19,13 +21,13 @@ export class ConfigService {
                 this.config = JSON.parse(fileString);
             } catch (err) {
                 if (err.errno == -4058) {
-                    console.log("The configuration file is not found.");
+                    logger.info("The configuration file is not found.");
                 }
                 this.config = new Config();
             }
         }
         let config: Config = JSON.parse(JSON.stringify(this.config));
-        if (!users){
+        if (!users) {
             config.userList = [];
         }
         return config;

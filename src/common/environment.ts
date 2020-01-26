@@ -8,5 +8,9 @@ export const environment = {
         saltRounds: process.env.SALT_ROUNDS || 10,
         masterUserLogin: process.env.MASTER_USER_LOGIN || 'lunie',
         apiSecret: process.env.API_SECRET || "sO&rH2tRwj5L"
+    },
+    log: {
+        level: process.env.LOG_LEVEL || "debug",
+        name: "lunie-api"
     }
 }

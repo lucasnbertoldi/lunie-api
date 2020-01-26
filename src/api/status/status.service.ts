@@ -2,6 +2,7 @@ import { Status } from "./status.model";
 
 import { ServerWebSocketService } from "../../server/server-web-socket.service";
 import { SoundService } from "../sound/sound.service";
+import { logger } from "../../common/logger";
 
 export class StatusService {
 
@@ -27,11 +28,11 @@ export class StatusService {
                 SoundService.instance.getMute().then(data1 => {
                     this.status.muted = data1;
                 }).catch(error => {
-                    console.log(error);
+                    logger.error(error);
                 });
             }).catch(error => {
                 this.searching = false;
-                console.log(error);
+                logger.error(error);
             });
         }
     }

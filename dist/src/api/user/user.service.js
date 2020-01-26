@@ -15,6 +15,7 @@ const user_model_1 = require("./user.model");
 const jwt = __importStar(require("jsonwebtoken"));
 const main_1 = require("../../../main");
 const token_parser_1 = require("../../security/token.parser");
+const logger_1 = require("../../common/logger");
 class UserService {
     constructor() {
         this.logedUserList = [];
@@ -24,6 +25,7 @@ class UserService {
             let user = new user_model_1.User();
             user.login = "lunie";
             user.password = newPassword;
+            user.profile = user_model_1.User.MASTER_PROFILE;
             this.saveUser(user);
         }
         else {
@@ -57,6 +59,7 @@ class UserService {
                         user.password = newUser.password;
                     }
                 }
+                found = true;
             }
         }
         if (!found) {
@@ -137,7 +140,7 @@ class UserService {
             }
             catch (err) {
                 this.loggoutUser(u);
-                console.log(err);
+                logger_1.logger.error(err);
             }
         }
         for (let socket of main_1.SERVER.serverWebSocket.conectionList) {

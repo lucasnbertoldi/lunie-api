@@ -10,6 +10,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const fs = __importStar(require("fs"));
 const config_model_1 = require("./config.model");
 const environment_1 = require("../../common/environment");
+const logger_1 = require("../../common/logger");
 class ConfigService {
     constructor() {
         this.config = new config_model_1.Config();
@@ -22,7 +23,7 @@ class ConfigService {
             }
             catch (err) {
                 if (err.errno == -4058) {
-                    console.log("The configuration file is not found.");
+                    logger_1.logger.info("The configuration file is not found.");
                 }
                 this.config = new config_model_1.Config();
             }

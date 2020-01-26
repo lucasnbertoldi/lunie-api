@@ -1,9 +1,6 @@
 import { Server, createServer } from "restify";
 import { environment } from "../common/environment";
 import SocketIO from "socket.io";
-import { SoundService } from "../api/sound/sound.service";
-import { Status } from "../api/status/status.model";
-import { StatusService } from "../api/status/status.service";
 import { SoundRouter } from "../api/sound/sound.router";
 import { UserService } from "../api/user/user.service";
 import { MouseRouter } from "../api/mouse/mouse.router";

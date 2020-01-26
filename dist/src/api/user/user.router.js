@@ -8,11 +8,13 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const router_1 = require("../../common/router");
+const user_model_1 = require("./user.model");
 const user_service_1 = require("./user.service");
 const environment_1 = require("../../common/environment");
 const restify_errors_1 = require("restify-errors");
 const jwt = __importStar(require("jsonwebtoken"));
 const authz_handler_1 = require("../../security/authz.handler");
+const system_tray_service_1 = require("../system-tray/system-tray.service");
 class UserRouter extends router_1.Router {
     constructor() {
         super("/user/");
@@ -28,6 +30,7 @@ class UserRouter extends router_1.Router {
                     token = "Bearer " + token;
                     resp.json({ login, accessToken: token });
                     user_service_1.UserService.instance.logginUser(user, token);
+                    system_tray_service_1.SystemTrayService.instance.notify("Tem um novo usuário aqui: " + user.login);
                     next();
                 }
                 else {
@@ -38,7 +41,7 @@ class UserRouter extends router_1.Router {
                 return next(new restify_errors_1.NotAuthorizedError("O usuário " + login + " não existe!"));
             }
         });
-        application.post(`${this.basePath}update-token`, [authz_handler_1.authorize('master'), (req, resp, next) => {
+        application.post(`${this.basePath}update-token`, [authz_handler_1.authorize(user_model_1.User.MASTER_PROFILE), (req, resp, next) => {
                 let login = req.body.login;
                 let token = req.body.token;
                 let user = user_service_1.UserService.instance.getUserByLogin(login);

@@ -7,6 +7,8 @@ import { User, LoggedUser } from "./user.model";
 import * as jwt from "jsonwebtoken"
 import { SERVER } from "../../../main";
 import { extractToken } from "../../security/token.parser";
+import { SystemTrayService } from "../system-tray/system-tray.service";
+import { logger } from "../../common/logger";
 
 export class UserService {
 
@@ -23,6 +25,7 @@ export class UserService {
             let user: User = new User();
             user.login = "lunie";
             user.password = newPassword;
+            user.profile = User.MASTER_PROFILE;
             this.saveUser(user);
         } else {
             throw new BadRequestError("A minha senha mestre não tá correta. Tenta digitar de novo.");
@@ -57,6 +60,7 @@ export class UserService {
                         user.password = newUser.password;
                     }
                 }
+                found = true;
             }
         }
         if (!found) {
@@ -148,7 +152,7 @@ export class UserService {
                 validSocketList.push(u.socket);
             } catch (err) {
                 this.loggoutUser(u);
-                console.log(err);
+                logger.error(err);
             }
         }
         for (let socket of SERVER.serverWebSocket.conectionList) {

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const status_model_1 = require("./status.model");
 const server_web_socket_service_1 = require("../../server/server-web-socket.service");
 const sound_service_1 = require("../sound/sound.service");
+const logger_1 = require("../../common/logger");
 class StatusService {
     constructor() {
         this.status = new status_model_1.Status();
@@ -21,11 +22,11 @@ class StatusService {
                 sound_service_1.SoundService.instance.getMute().then(data1 => {
                     this.status.muted = data1;
                 }).catch(error => {
-                    console.log(error);
+                    logger_1.logger.error(error);
                 });
             }).catch(error => {
                 this.searching = false;
-                console.log(error);
+                logger_1.logger.error(error);
             });
         }
     }

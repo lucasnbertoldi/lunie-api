@@ -6,6 +6,7 @@ import { environment } from "../../common/environment";
 import { NotAuthorizedError } from "restify-errors";
 import * as jwt from "jsonwebtoken"
 import { authorize } from "../../security/authz.handler";
+import { SystemTrayService } from "../system-tray/system-tray.service";
 
 export class UserRouter extends Router {
 
@@ -26,15 +27,16 @@ export class UserRouter extends Router {
                     token = "Bearer " + token;
                     resp.json({ login, accessToken: token });
                     UserService.instance.logginUser(user, token);
+                    SystemTrayService.instance.notify("Tem um novo usuário aqui: " + user.login);
                     next();
                 } else {
-                    return next(new NotAuthorizedError("A senha de " + login + " não é essa!"));
+                    return next(new NotAuthorizedError("A senha de " + login + " não é essa!")); 
                 }
             } else {
                 return next(new NotAuthorizedError("O usuário " + login + " não existe!"));
             }
         });
-        application.post(`${this.basePath}update-token`, [authorize('master'), (req, resp, next) => { 
+        application.post(`${this.basePath}update-token`, [authorize(User.MASTER_PROFILE), (req, resp, next) => { 
             let login: string = req.body.login;
             let token: string = req.body.token;
             let user: User = UserService.instance.getUserByLogin(login);

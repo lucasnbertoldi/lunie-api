@@ -23,7 +23,7 @@ export class ConfigRouter extends Router {
             } catch (err) {
                 next(err);
             }
-
+            
         });
         application.post(this.basePath + "master-user", (req, resp, next) => {
             try {
@@ -33,7 +33,6 @@ export class ConfigRouter extends Router {
             } catch (err) {
                 next(err);
             }
-
         });
     }
 }

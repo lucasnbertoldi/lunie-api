@@ -8,11 +8,3 @@ SERVER.bootstrap().catch(error => {
     console.error(error);
     process.exit(1);
 });
-
-const intervalStatus: NodeJS.Timeout = setInterval(() => {
-    StatusService.insance.notifyStatus();
-}, 200);
-
-const intervalUser: NodeJS.Timeout = setInterval(() => {
-    UserService.instance.verifyLoggedUsers();
-}, 60000);

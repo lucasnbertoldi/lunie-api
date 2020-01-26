@@ -31,18 +31,21 @@
     "bcrypt": "1.0.3",
     "jsonwebtoken": "8.1.1",
     "loudness": "^0.3.0",
+    "node-notifier": "^6.0.0",
     "restify": "^8.4.0",
     "restify-cors-middleware": "^1.1.1",
     "restify-errors": "5.0.0",
     "robotjs": "^0.6.0",
     "rxjs": "^6.5.4",
-    "socket.io": "^2.3.0"
+    "socket.io": "^2.3.0",
+    "systray": "^1.0.5"
   },
   "devDependencies": {
     "@types/bcrypt": "1.0.0",
     "@types/jest": "^24.0.17",
     "@types/jsonwebtoken": "7.2.5",
     "@types/node": "^12.7.1",
+    "@types/node-notifier": "^5.4.0",
     "@types/restify": "^7.2.12",
     "@types/restify-cors-middleware": "^1.0.1",
     "@types/socket.io": "^2.1.4",
