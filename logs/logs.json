@@ -212,3 +212,75 @@
 {"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":6020,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:00:31.180Z","v":0}
 {"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":6020,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:00:31.377Z","v":0}
 {"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":6020,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:00:31.470Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:05:22.739Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:05:22.751Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:05:22.780Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:05:22.803Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:05:22.850Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":14128,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:05:22.926Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:05:32.085Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:05:32.106Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:05:32.146Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:05:32.168Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:05:32.222Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13900,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:05:32.310Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:05:46.473Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:05:46.487Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:05:46.515Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:05:46.582Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:05:46.625Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":13144,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:05:46.690Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:06:11.180Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:06:11.194Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:06:11.229Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:06:11.252Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:06:11.411Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":4588,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:06:11.445Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:06:30.806Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:06:30.821Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:06:30.870Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:06:30.886Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:06:30.936Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":11684,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:06:31.044Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:06:36.930Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:06:36.945Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:06:36.990Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:06:37.006Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:06:37.152Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16988,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:06:37.268Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:06:46.332Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:06:46.347Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:06:46.393Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:06:46.461Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:06:46.519Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":5048,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:06:46.561Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:07:06.818Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:07:06.833Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:07:06.876Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:07:06.892Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:07:06.939Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18132,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:07:06.970Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:07:24.066Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:07:24.081Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:07:24.127Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:07:24.141Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:07:24.188Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":16132,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:07:24.281Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:08:11.447Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:08:11.461Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:08:11.500Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:08:11.572Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:08:11.618Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":10064,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:08:11.693Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:08:32.251Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:08:32.266Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:08:32.307Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:08:32.324Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:08:32.364Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":3556,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:08:32.438Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Creating system tray icon.","time":"2020-02-27T04:08:42.679Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Creating routine to verify logged users.","time":"2020-02-27T04:08:42.752Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Creating routine to notify status of service.","time":"2020-02-27T04:08:42.802Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Server APP is listening on  { address: '::', family: 'IPv6', port: 3002 }","time":"2020-02-27T04:08:42.829Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Server API is listening on  { address: '::', family: 'IPv6', port: 3000 }","time":"2020-02-27T04:08:42.945Z","v":0}
+{"name":"lunie-api","hostname":"DESKTOP-TB45NO9","pid":18420,"level":30,"msg":"Server WEB-Socket is listening on  { address: '::', family: 'IPv6', port: 3001 }","time":"2020-02-27T04:08:43.015Z","v":0}
