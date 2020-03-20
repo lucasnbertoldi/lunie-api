@@ -7,7 +7,7 @@ export const logger = bunyan.createLogger({
     streams: [
         {
             level: (<any>bunyan).resolveLevel(environment.log.level),
-            stream: process.stdout       // log INFO and above to stdout
+            stream: process.stdout      // log INFO and above to stdout
         },
         {
             level: (<any>bunyan).resolveLevel(environment.log.level),
