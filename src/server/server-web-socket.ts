@@ -5,6 +5,7 @@ import { SoundRouter } from "../api/sound/sound.router";
 import { UserService } from "../api/user/user.service";
 import { MouseRouter } from "../api/mouse/mouse.router";
 import { KeyboardRouter } from "../api/keyboard/keyboard.router";
+import { AutomationRouter } from "../api/automation/automation.router";
 
 export class ServerWebSocket {
 
@@ -13,7 +14,7 @@ export class ServerWebSocket {
 
     conectionList: SocketIO.Socket[] = [];
 
-    private initServer(): Promise<void> { 
+    private initServer(): Promise<void> {
         return new Promise((resolve, reject) => {
             try {
                 this.application = createServer();
@@ -23,6 +24,7 @@ export class ServerWebSocket {
                     SoundRouter.instance.appyEvents(socket);
                     MouseRouter.instance.appyEvents(socket);
                     KeyboardRouter.instance.appyEvents(socket);
+                    AutomationRouter.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });

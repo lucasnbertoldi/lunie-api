@@ -6,6 +6,8 @@ import { UserService } from "../api/user/user.service";
 import { SystemTrayService } from "../api/system-tray/system-tray.service";
 import { ConfigService } from "../api/config/config.service";
 import { logger } from "../common/logger";
+import { SerialService } from "../api/serial/serial.service";
+import SerialPort from "serialport";
 
 export class Server {
 
@@ -19,17 +21,36 @@ export class Server {
 
     intervalStatus: NodeJS.Timeout;
     intervalUser: NodeJS.Timeout;
+    intervalSerial: NodeJS.Timeout;
 
     async bootstrap(): Promise<void> {
         SystemTrayService.instance.createTrayIcon();
         this.createLoggedUsersRoutine();
         this.createStatusRoutine();
+        this.createSerialRoutine();
         await this.serverAPP.bootstrap();
         logger.info("Server APP is listening on ", this.serverAPP.application.address());
         await this.serverAPI.bootstrap();
         logger.info("Server API is listening on ", this.serverAPI.application.address());
         await this.serverWebSocket.bootstrap();
         logger.info("Server WEB-Socket is listening on ", this.serverWebSocket.application.address());
+    }
+
+    createSerialRoutine(): void {
+        logger.info("Creating routine to verify the serial port.");
+        this.intervalSerial = setInterval(() => {
+            if (SerialService.instance.getStatus() == SerialService.STATUS_NOT_CONNECTED) {
+                logger.warn("Serial port is not connected. Trying to connect.");
+                SerialService.instance.connect().subscribe(
+                    (port: SerialPort.PortInfo) => {
+                        logger.info("Serial connected on port ", port.path);
+                    },
+                    error => {
+                        logger.error(error);
+                    }
+                );
+            }
+        }, 5000);
     }
 
     createStatusRoutine(): void {
@@ -47,9 +68,10 @@ export class Server {
     }
 
     clearRoutines(): void {
-        logger.info("Cleanning Routines."); 
+        logger.info("Cleanning Routines.");
         clearInterval(this.intervalStatus);
         clearInterval(this.intervalUser);
+        clearInterval(this.intervalSerial);
     }
 
     shutDown(): Promise<void> {

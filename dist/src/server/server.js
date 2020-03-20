@@ -15,6 +15,7 @@ const status_service_1 = require("../api/status/status.service");
 const user_service_1 = require("../api/user/user.service");
 const system_tray_service_1 = require("../api/system-tray/system-tray.service");
 const logger_1 = require("../common/logger");
+const serial_service_1 = require("../api/serial/serial.service");
 class Server {
     constructor() {
         this.serverAPP = new server_app_1.ServerAPP();
@@ -26,6 +27,7 @@ class Server {
             system_tray_service_1.SystemTrayService.instance.createTrayIcon();
             this.createLoggedUsersRoutine();
             this.createStatusRoutine();
+            this.createSerialRoutine();
             yield this.serverAPP.bootstrap();
             logger_1.logger.info("Server APP is listening on ", this.serverAPP.application.address());
             yield this.serverAPI.bootstrap();
@@ -33,6 +35,19 @@ class Server {
             yield this.serverWebSocket.bootstrap();
             logger_1.logger.info("Server WEB-Socket is listening on ", this.serverWebSocket.application.address());
         });
+    }
+    createSerialRoutine() {
+        logger_1.logger.info("Creating routine to verify the serial port.");
+        this.intervalSerial = setInterval(() => {
+            if (serial_service_1.SerialService.instance.getStatus() == serial_service_1.SerialService.STATUS_NOT_CONNECTED) {
+                logger_1.logger.warn("Serial port is not connected. Trying to connect.");
+                serial_service_1.SerialService.instance.connect().subscribe((port) => {
+                    logger_1.logger.info("Serial connected on port ", port.path);
+                }, error => {
+                    logger_1.logger.error(error);
+                });
+            }
+        }, 5000);
     }
     createStatusRoutine() {
         logger_1.logger.info("Creating routine to notify status of service.");
@@ -50,6 +65,7 @@ class Server {
         logger_1.logger.info("Cleanning Routines.");
         clearInterval(this.intervalStatus);
         clearInterval(this.intervalUser);
+        clearInterval(this.intervalSerial);
     }
     shutDown() {
         return this.serverAPI.shutDown().then(() => {

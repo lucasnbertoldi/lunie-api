@@ -10,6 +10,7 @@ const sound_router_1 = require("../api/sound/sound.router");
 const user_service_1 = require("../api/user/user.service");
 const mouse_router_1 = require("../api/mouse/mouse.router");
 const keyboard_router_1 = require("../api/keyboard/keyboard.router");
+const automation_router_1 = require("../api/automation/automation.router");
 class ServerWebSocket {
     constructor() {
         this.conectionList = [];
@@ -24,6 +25,7 @@ class ServerWebSocket {
                     sound_router_1.SoundRouter.instance.appyEvents(socket);
                     mouse_router_1.MouseRouter.instance.appyEvents(socket);
                     keyboard_router_1.KeyboardRouter.instance.appyEvents(socket);
+                    automation_router_1.AutomationRouter.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         user_service_1.UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });
