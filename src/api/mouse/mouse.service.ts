@@ -4,8 +4,8 @@ export class MouseService {
 
     public static readonly instance: MouseService = new MouseService();
 
-    private screenWidth: number;
-    private screenHeight: number;
+    public screenWidth: number;
+    public screenHeight: number;
 
     private constructor() {
         let screen = robot.getScreenSize();
@@ -46,6 +46,10 @@ export class MouseService {
 
     scrollY(y: number): void {
         robot.scrollMouse(0, y);
+    }
+
+    centerPointer(): void{
+        robot.moveMouse(Math.floor(this.screenWidth/2), Math.floor(this.screenHeight/2));
     }
 
 }

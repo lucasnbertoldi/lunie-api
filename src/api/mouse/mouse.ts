@@ -12,4 +12,5 @@ export const MOUSE_COMMAND_LIST: Command[] = [
     { command: 'scroll-down', name: 'Rolar para Baixo', type: 'mouse'},
     { command: 'scroll-left', name: 'Rolar para Esquerda', type: 'mouse'},
     { command: 'scroll-right', name: 'Rolar para Direita', type: 'mouse'},
+    { command: 'center-pointer', name: 'Centralizar Ponteiro', type: 'mouse'},
 ]

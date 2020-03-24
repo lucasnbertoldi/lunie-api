@@ -45,6 +45,9 @@ class MouseService {
     scrollY(y) {
         robot.scrollMouse(0, y);
     }
+    centerPointer() {
+        robot.moveMouse(Math.floor(this.screenWidth / 2), Math.floor(this.screenHeight / 2));
+    }
 }
 MouseService.instance = new MouseService();
 exports.MouseService = MouseService;

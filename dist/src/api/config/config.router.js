@@ -51,6 +51,7 @@ class ConfigRouter extends router_1.Router {
                     mouseCommands: mouse_1.MOUSE_COMMAND_LIST,
                     keyboardCommands: keyboad_1.KEYBOARD_COMMAND_LIST,
                     automationCommands: automation_1.AUTOMATION_COMMAND_LIST,
+                    modeCommands: tv_control_1.MODE_COMMAND_LIST,
                     commandRemoteControlList: config.commandRemoteControlList,
                     modeList: config.modeList
                 });
@@ -68,8 +69,14 @@ class ConfigRouter extends router_1.Router {
                 }
                 let commandAdd = req.body;
                 if (commandAdd.commandList[0].type == "mode") {
-                    commandAdd.commandList[0] = tv_control_1.COMMAND_CHANGE_MODE;
-                    commandAdd.mode = tv_control_1.CHANGE_MODE;
+                    if (commandAdd.commandList[0].command == tv_control_1.COMMAND_CHANGE_MODE.command) {
+                        commandAdd.commandList[0] = tv_control_1.COMMAND_CHANGE_MODE;
+                        commandAdd.mode = tv_control_1.CHANGE_MODE;
+                    }
+                    else {
+                        commandAdd.commandList[0] = tv_control_1.COMMAND_DISABLE_CONTROL;
+                        commandAdd.mode = tv_control_1.DISABLE_MODE;
+                    }
                 }
                 config.commandRemoteControlList.push(commandAdd);
                 config_service_1.ConfigService.instance.saveConfig(config);

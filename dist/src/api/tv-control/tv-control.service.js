@@ -12,6 +12,7 @@ const keyboard_service_1 = require("../keyboard/keyboard.service");
 class TVControlService {
     constructor() {
         this.CONTROL_MESSAGE_INDICATOR = "_";
+        this.disabled = false;
         this.INITIAL_RANGE_MOUSE = 2;
         this.rangeMouse = this.INITIAL_RANGE_MOUSE;
         this.DEBOUNCE_MOUSE = 500;
@@ -31,12 +32,38 @@ class TVControlService {
             }
         });
         this.subjectMouse.pipe(operators_1.map(data => {
-            this.rangeMouse = this.rangeMouse * 2;
+            let max;
+            if (data == "x") {
+                max = Math.floor(mouse_service_1.MouseService.instance.screenWidth / 4);
+            }
+            else {
+                max = Math.floor(mouse_service_1.MouseService.instance.screenHeight / 4);
+            }
+            let prox = this.rangeMouse * 2;
+            if (prox * 2 > max) {
+                this.rangeMouse = max;
+            }
+            else {
+                this.rangeMouse = prox;
+            }
         }), operators_1.debounceTime(this.DEBOUNCE_MOUSE)).subscribe(data => {
             this.rangeMouse = this.INITIAL_RANGE_MOUSE;
         });
         this.subjectScrollMouse.pipe(operators_1.map(data => {
-            this.rangeScrollMouse = this.rangeScrollMouse * 2;
+            let max;
+            if (data == "x") {
+                max = Math.floor(mouse_service_1.MouseService.instance.screenWidth / 2);
+            }
+            else {
+                max = Math.floor(mouse_service_1.MouseService.instance.screenHeight / 2);
+            }
+            let prox = this.rangeScrollMouse * 2;
+            if (prox * 2 > max) {
+                this.rangeScrollMouse = max;
+            }
+            else {
+                this.rangeScrollMouse = prox;
+            }
         }), operators_1.debounceTime(this.DEBOUNCE_SCROLL_MOUSE)).subscribe(data => {
             this.rangeScrollMouse = this.INITIAL_RANGE_SCROLL_MOUSE;
         });
@@ -50,81 +77,107 @@ class TVControlService {
             let listConfig = config.commandRemoteControlList;
             for (let c of listConfig) {
                 if (c.mode) {
-                    if (c.code == code && (this.mode.value == c.mode.value || c.mode.value == tv_control_1.CHANGE_MODE.value)) {
+                    if (c.code == code && (this.mode.value == c.mode.value || c.mode.value == tv_control_1.CHANGE_MODE.value || c.mode.value == tv_control_1.DISABLE_MODE.value)) {
                         command = c;
                         break;
                     }
                 }
             }
             if (command) {
-                for (let c of command.commandList) {
-                    switch (c.type) {
-                        case "mouse": {
-                            switch (c.command) {
-                                case "mouse-up": {
-                                    mouse_service_1.MouseService.instance.moveMouse(0, -this.rangeMouse);
-                                    this.subjectMouse.next();
-                                    break;
+                if (!this.disabled) {
+                    for (let c of command.commandList) {
+                        switch (c.type) {
+                            case "mouse": {
+                                switch (c.command) {
+                                    case "mouse-up": {
+                                        mouse_service_1.MouseService.instance.moveMouse(0, -this.rangeMouse);
+                                        this.subjectMouse.next("y");
+                                        break;
+                                    }
+                                    case "mouse-down": {
+                                        mouse_service_1.MouseService.instance.moveMouse(0, this.rangeMouse);
+                                        this.subjectMouse.next("y");
+                                        break;
+                                    }
+                                    case "mouse-left": {
+                                        mouse_service_1.MouseService.instance.moveMouse(-this.rangeMouse, 0);
+                                        this.subjectMouse.next("x");
+                                        break;
+                                    }
+                                    case "mouse-right": {
+                                        mouse_service_1.MouseService.instance.moveMouse(this.rangeMouse, 0);
+                                        this.subjectMouse.next("x");
+                                        break;
+                                    }
+                                    case "scroll-up": {
+                                        mouse_service_1.MouseService.instance.scrollY(this.rangeScrollMouse);
+                                        this.subjectScrollMouse.next("y");
+                                        break;
+                                    }
+                                    case "scroll-down": {
+                                        mouse_service_1.MouseService.instance.scrollY(-this.rangeScrollMouse);
+                                        this.subjectScrollMouse.next("y");
+                                        break;
+                                    }
+                                    case "left-click": {
+                                        mouse_service_1.MouseService.instance.leftCkick();
+                                        break;
+                                    }
+                                    case "right-click": {
+                                        mouse_service_1.MouseService.instance.rightCkick();
+                                        break;
+                                    }
+                                    case "middle-click": {
+                                        break;
+                                    }
+                                    case "scroll-left": {
+                                        mouse_service_1.MouseService.instance.scrollX(-this.rangeScrollMouse);
+                                        this.subjectScrollMouse.next("x");
+                                        break;
+                                    }
+                                    case "scroll-right": {
+                                        mouse_service_1.MouseService.instance.scrollX(this.rangeScrollMouse);
+                                        this.subjectScrollMouse.next("x");
+                                        break;
+                                    }
+                                    case "center-pointer": {
+                                        mouse_service_1.MouseService.instance.centerPointer();
+                                        break;
+                                    }
                                 }
-                                case "mouse-down": {
-                                    mouse_service_1.MouseService.instance.moveMouse(0, this.rangeMouse);
-                                    this.subjectMouse.next();
-                                    break;
+                                break;
+                            }
+                            case 'mode': {
+                                if (c.command == tv_control_1.COMMAND_CHANGE_MODE.command) {
+                                    this.changeMode();
                                 }
-                                case "mouse-left": {
-                                    mouse_service_1.MouseService.instance.moveMouse(-this.rangeMouse, 0);
-                                    this.subjectMouse.next();
-                                    break;
-                                }
-                                case "mouse-right": {
-                                    mouse_service_1.MouseService.instance.moveMouse(this.rangeMouse, 0);
-                                    this.subjectMouse.next();
-                                    break;
-                                }
-                                case "scroll-up": {
-                                    mouse_service_1.MouseService.instance.scrollY(this.rangeScrollMouse);
-                                    break;
-                                }
-                                case "scroll-down": {
-                                    mouse_service_1.MouseService.instance.scrollY(-this.rangeScrollMouse);
-                                    break;
-                                }
-                                case "left-click": {
-                                    mouse_service_1.MouseService.instance.leftCkick();
-                                    break;
-                                }
-                                case "right-click": {
-                                    mouse_service_1.MouseService.instance.rightCkick();
-                                    break;
-                                }
-                                case "middle-click": {
-                                    break;
-                                }
-                                case "scroll-left": {
-                                    mouse_service_1.MouseService.instance.scrollX(-this.rangeScrollMouse);
-                                    break;
-                                }
-                                case "scroll-right": {
-                                    mouse_service_1.MouseService.instance.scrollX(this.rangeScrollMouse);
-                                    break;
+                                else {
+                                    this.disabled = true;
+                                    system_tray_service_1.SystemTrayService.instance.notify("O controle foi desabilitado :(");
                                 }
                             }
-                            break;
-                        }
-                        case 'mode': {
-                            this.changeMode();
-                        }
-                        case "automation": {
-                            if (c.command == "light") {
-                                automation_service_1.AutomationService.instance.changeLight();
+                            case "automation": {
+                                if (c.command == "light") {
+                                    automation_service_1.AutomationService.instance.changeLight();
+                                }
+                                break;
                             }
-                            break;
-                        }
-                        case "keyboard": {
-                            keyboard_service_1.KeyboardService.instance.keyTap(c.command);
-                            break;
+                            case "keyboard": {
+                                keyboard_service_1.KeyboardService.instance.keyTap(c.command);
+                                break;
+                            }
                         }
                     }
+                }
+                else {
+                    for (let c of command.commandList) {
+                        if (c.command == tv_control_1.COMMAND_DISABLE_CONTROL.command) {
+                            this.disabled = false;
+                            system_tray_service_1.SystemTrayService.instance.notify("O controle foi habilitado :)");
+                        }
+                    }
+                    if (this.disabled)
+                        system_tray_service_1.SystemTrayService.instance.notify("O controle tá desabilitado :(");
                 }
             }
         }

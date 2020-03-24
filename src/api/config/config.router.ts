@@ -5,7 +5,7 @@ import { UserService } from "../user/user.service";
 import { MOUSE_COMMAND_LIST } from "../mouse/mouse";
 import { KEYBOARD_COMMAND_LIST } from "../keyboard/keyboad";
 import { AUTOMATION_COMMAND_LIST } from "../automation/automation";
-import { ControlRemoteCommand, MODE_LIST, COMMAND_CHANGE_MODE, CHANGE_MODE, ControlMode } from "../tv-control/tv-control";
+import { ControlRemoteCommand, MODE_LIST, COMMAND_CHANGE_MODE, CHANGE_MODE, ControlMode, MODE_COMMAND_LIST, COMMAND_DISABLE_CONTROL, DISABLE_MODE } from "../tv-control/tv-control";
 import { Config } from "./config.model";
 
 export class ConfigRouter extends Router {
@@ -46,7 +46,7 @@ export class ConfigRouter extends Router {
                     config.modeList = MODE_LIST;
                     ConfigService.instance.saveConfig(config);
                 }
-                if(config.modeList.length == 0){
+                if (config.modeList.length == 0) {
                     config.modeList = MODE_LIST;
                     ConfigService.instance.saveConfig(config);
                 }
@@ -54,6 +54,7 @@ export class ConfigRouter extends Router {
                     mouseCommands: MOUSE_COMMAND_LIST,
                     keyboardCommands: KEYBOARD_COMMAND_LIST,
                     automationCommands: AUTOMATION_COMMAND_LIST,
+                    modeCommands: MODE_COMMAND_LIST,
                     commandRemoteControlList: config.commandRemoteControlList,
                     modeList: config.modeList
                 });
@@ -70,8 +71,13 @@ export class ConfigRouter extends Router {
                 }
                 let commandAdd: ControlRemoteCommand = req.body;
                 if (commandAdd.commandList[0].type == "mode") {
-                    commandAdd.commandList[0] = COMMAND_CHANGE_MODE;
-                    commandAdd.mode = CHANGE_MODE;
+                    if (commandAdd.commandList[0].command == COMMAND_CHANGE_MODE.command) {
+                        commandAdd.commandList[0] = COMMAND_CHANGE_MODE;
+                        commandAdd.mode = CHANGE_MODE;
+                    } else {
+                        commandAdd.commandList[0] = COMMAND_DISABLE_CONTROL;
+                        commandAdd.mode = DISABLE_MODE;
+                    }
                 }
                 config.commandRemoteControlList.push(commandAdd);
                 ConfigService.instance.saveConfig(config);
@@ -87,7 +93,7 @@ export class ConfigRouter extends Router {
                 if (!config.modeList) {
                     config.modeList = MODE_LIST;
                 }
-                if(config.modeList.length == 0){
+                if (config.modeList.length == 0) {
                     config.modeList = MODE_LIST;
                 }
                 let modeChange: ControlMode = req.body;
