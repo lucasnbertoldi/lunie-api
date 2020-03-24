@@ -31,7 +31,6 @@
     "bcrypt": "^3.0.5",
     "jsonwebtoken": "8.1.1",
     "loudness": "^0.3.0",
-    "mkdirp": "^1.0.3",
     "node-notifier": "^6.0.0",
     "restify": "^8.4.0",
     "restify-cors-middleware": "^1.1.1",
