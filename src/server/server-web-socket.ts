@@ -6,6 +6,8 @@ import { UserService } from "../api/user/user.service";
 import { MouseRouter } from "../api/mouse/mouse.router";
 import { KeyboardRouter } from "../api/keyboard/keyboard.router";
 import { AutomationRouter } from "../api/automation/automation.router";
+import { TVControlRouter } from "../api/tv-control/tv-control-web-socket.router";
+import { logger } from "../common/logger";
 
 export class ServerWebSocket {
 
@@ -25,6 +27,7 @@ export class ServerWebSocket {
                     MouseRouter.instance.appyEvents(socket);
                     KeyboardRouter.instance.appyEvents(socket);
                     AutomationRouter.instance.appyEvents(socket);
+                    TVControlRouter.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });

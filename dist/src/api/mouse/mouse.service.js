@@ -10,10 +10,28 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const robot = __importStar(require("robotjs"));
 class MouseService {
     constructor() {
+        let screen = robot.getScreenSize();
+        this.screenHeight = screen.height;
+        this.screenWidth = screen.width;
     }
-    moveMouse(x, y) {
+    moveMouse(x, y, smooth) {
         let mouse = robot.getMousePos();
-        robot.moveMouse(mouse.x + x, mouse.y + y);
+        let newX = mouse.x + x;
+        let newY = mouse.y + y;
+        if (newX < 0)
+            newX = 0;
+        if (newX > this.screenWidth)
+            newX = this.screenWidth;
+        if (newY < 0)
+            newY = 0;
+        if (newY > this.screenHeight)
+            newY = this.screenHeight;
+        if (smooth) {
+            robot.moveMouseSmooth(newX, newY);
+        }
+        else {
+            robot.moveMouse(newX, newY);
+        }
     }
     rightCkick() {
         robot.mouseClick("right");

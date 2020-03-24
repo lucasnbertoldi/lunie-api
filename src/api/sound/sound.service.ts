@@ -1,5 +1,5 @@
 import * as loudness from "loudness";
-
+import * as robot from "robotjs";
 
 export class SoundService {
 
@@ -23,8 +23,8 @@ export class SoundService {
         return loudness.setVolume(volume);
     }
 
-    setMute(mute: boolean): Promise<void> {
-        return loudness.setMuted(mute);
+    tapMute() {
+        robot.keyTap("audio_mute");
     }
 
     getMute(): Promise<boolean> {

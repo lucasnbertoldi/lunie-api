@@ -4,7 +4,6 @@ import { ServerWebSocket } from "./server-web-socket";
 import { StatusService } from "../api/status/status.service";
 import { UserService } from "../api/user/user.service";
 import { SystemTrayService } from "../api/system-tray/system-tray.service";
-import { ConfigService } from "../api/config/config.service";
 import { logger } from "../common/logger";
 import { SerialService } from "../api/serial/serial.service";
 import SerialPort from "serialport";
@@ -39,7 +38,7 @@ export class Server {
     createSerialRoutine(): void {
         logger.info("Creating routine to verify the serial port.");
         this.intervalSerial = setInterval(() => {
-            if (SerialService.instance.getStatus() == SerialService.STATUS_NOT_CONNECTED) {
+            if (SerialService.instance.getStatus().status == SerialService.STATUS_NOT_CONNECTED) {
                 logger.warn("Serial port is not connected. Trying to connect.");
                 SerialService.instance.connect().subscribe(
                     (port: SerialPort.PortInfo) => {

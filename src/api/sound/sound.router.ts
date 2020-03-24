@@ -15,15 +15,12 @@ export class SoundRouter extends WebSocketRouter {
         socket.on(`${this.baseEventName}-volume`, (data) => authorizeWebSocket(data).then(res => {
             if (res) {
                 SoundService.instance.setVolume(res.volume).then(() => {
-                    if (StatusService.insance.getStatus().muted) {
-                        SoundService.instance.setMute(false);
-                    }
                 });
             }
         }));
         socket.on(`${this.baseEventName}-mute`, (data) => authorizeWebSocket(data).then(res => {
             if (res) {
-                SoundService.instance.setMute(res.mute);
+                SoundService.instance.tapMute();
             }
         }));
     }

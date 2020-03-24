@@ -1,15 +1,35 @@
 import * as robot from "robotjs";
 
 export class MouseService {
+
     public static readonly instance: MouseService = new MouseService();
 
-    private constructor() {
+    private screenWidth: number;
+    private screenHeight: number;
 
+    private constructor() {
+        let screen = robot.getScreenSize();
+        this.screenHeight = screen.height;
+        this.screenWidth = screen.width;
     }
 
-    moveMouse(x: number, y: number): void {
+    moveMouse(x: number, y: number, smooth?: boolean): void {
         let mouse = robot.getMousePos();
-        robot.moveMouse(mouse.x + x, mouse.y + y);
+        let newX: number = mouse.x + x;
+        let newY: number = mouse.y + y;
+        if (newX < 0)
+            newX = 0;
+        if (newX > this.screenWidth)
+            newX = this.screenWidth;
+        if (newY < 0)
+            newY = 0;
+        if (newY > this.screenHeight)
+            newY = this.screenHeight;
+        if (smooth) {
+            robot.moveMouseSmooth(newX, newY);
+        } else {
+            robot.moveMouse(newX, newY);
+        }
     }
 
     rightCkick(): void {

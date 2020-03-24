@@ -4,6 +4,8 @@ const status_model_1 = require("./status.model");
 const server_web_socket_service_1 = require("../../server/server-web-socket.service");
 const sound_service_1 = require("../sound/sound.service");
 const logger_1 = require("../../common/logger");
+const serial_service_1 = require("../serial/serial.service");
+const tv_control_service_1 = require("../tv-control/tv-control.service");
 class StatusService {
     constructor() {
         this.status = new status_model_1.Status();
@@ -19,6 +21,8 @@ class StatusService {
             sound_service_1.SoundService.instance.getVolume().then(data => {
                 this.searching = false;
                 this.status.volumeLevel = data;
+                this.status.serialStatus = serial_service_1.SerialService.instance.getStatus();
+                this.status.serialStatus.lastControlCommand = tv_control_service_1.TVControlService.instance.lastControlCommand;
                 sound_service_1.SoundService.instance.getMute().then(data1 => {
                     this.status.muted = data1;
                 }).catch(error => {

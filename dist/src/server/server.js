@@ -39,7 +39,7 @@ class Server {
     createSerialRoutine() {
         logger_1.logger.info("Creating routine to verify the serial port.");
         this.intervalSerial = setInterval(() => {
-            if (serial_service_1.SerialService.instance.getStatus() == serial_service_1.SerialService.STATUS_NOT_CONNECTED) {
+            if (serial_service_1.SerialService.instance.getStatus().status == serial_service_1.SerialService.STATUS_NOT_CONNECTED) {
                 logger_1.logger.warn("Serial port is not connected. Trying to connect.");
                 serial_service_1.SerialService.instance.connect().subscribe((port) => {
                     logger_1.logger.info("Serial connected on port ", port.path);

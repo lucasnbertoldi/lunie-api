@@ -1,6 +1,7 @@
 import SerialPort from "serialport";
 import { Observable, Subject } from "rxjs";
 import { logger } from "../../common/logger";
+import { SerialStatus } from "./serial";
 
 
 
@@ -14,6 +15,7 @@ export class SerialService {
 
     private port: SerialPort;
     private connecting: boolean;
+    private serialStatus: SerialStatus = new SerialStatus();
 
     public static readonly STATUS_CONNECTING: string = 'connecting';
     public static readonly STATUS_CONNECTED: string = 'connected';
@@ -21,12 +23,10 @@ export class SerialService {
 
 
     private constructor() {
+        this.serialStatus.status = SerialService.STATUS_NOT_CONNECTED;
         this.subjectDisconnected.subscribe((data: SerialPort.PortInfo) => {
             logger.warn("Serial disconnected on port ", data.path);
         })
-        this.observableDataSerial.subscribe(data => {
-            console.log(data);
-        });
     }
 
     getPortList(): Observable<SerialPort.PortInfo[]> {
@@ -54,10 +54,12 @@ export class SerialService {
                     });
                     this.port.on('error', (err) => {
                         this.connecting = false;
+                        this.serialStatus.port = null;
                         sub.error(err);
                     });
                     this.port.on('open', () => {
                         this.connecting = false;
+                        this.serialStatus.port = portInfo.path;
                         sub.next(portInfo);
                         sub.complete();
                     })
@@ -66,37 +68,43 @@ export class SerialService {
                     });
                     this.port.on('close', (err) => {
                         this.connecting = false;
+                        this.serialStatus.port = null;
                         this.subjectDisconnected.next(portInfo);
                         sub.error(err);
                     });
                 } else {
                     this.connecting = false;
-                    sub.error("Nenhuma porta encontrada.");
+                    sub.error("No serial port found.");
                 }
             },
                 error => {
                     this.connecting = false;
+                    this.serialStatus.port = null;
                     sub.error(error);
                 });
         });
 
     }
 
-    sendCommand(command: 'light'): void {
-        if (this.getStatus() == SerialService.STATUS_CONNECTED)
-            this.port.write(command);
+    sendCommand(command: string): void {
+        if (this.getStatus().status == SerialService.STATUS_CONNECTED)
+            this.port.write("_" + command + "-");
     }
 
-    getStatus(): string {
+    getStatus(): SerialStatus {
+        let status: string;
         if (this.connecting) {
-            return SerialService.STATUS_CONNECTING;
+            status = SerialService.STATUS_CONNECTING;
         } else {
             if (this.port) {
-                return this.port.isOpen ? SerialService.STATUS_CONNECTED : SerialService.STATUS_NOT_CONNECTED;
+                status = this.port.isOpen ? SerialService.STATUS_CONNECTED : SerialService.STATUS_NOT_CONNECTED;
             } else {
-                return SerialService.STATUS_NOT_CONNECTED;
+                status = SerialService.STATUS_NOT_CONNECTED;
             }
         }
+        this.serialStatus.status = status;
+        return this.serialStatus;
     }
+
 
 }

@@ -4,6 +4,8 @@ class Config {
     constructor() {
         this.userList = [];
         this.setUp = false;
+        this.commandRemoteControlList = [];
+        this.modeList = [];
     }
 }
 exports.Config = Config;

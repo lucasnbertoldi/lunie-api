@@ -14,7 +14,7 @@ export class KeyboardService {
         this.subjectWindow.pipe(debounceTime(this.CHANGE_WINDOW_TIME)).subscribe(() => {
             robot.keyToggle("alt", "up");
         });
-    }   
+    }
 
     keyTap(key: string): void {
         robot.keyTap(key);

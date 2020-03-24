@@ -8,6 +8,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const loudness = __importStar(require("loudness"));
+const robot = __importStar(require("robotjs"));
 class SoundService {
     constructor() {
     }
@@ -23,8 +24,8 @@ class SoundService {
         }
         return loudness.setVolume(volume);
     }
-    setMute(mute) {
-        return loudness.setMuted(mute);
+    tapMute() {
+        robot.keyTap("audio_mute");
     }
     getMute() {
         return loudness.getMuted();
