@@ -199,7 +199,7 @@ export class TVControlService {
         let nextMode: ControlMode;
         let firstMode: ControlMode;
         let found: boolean = false;
-        for (let mode of config.modeList) {
+        for (let mode of config.modeControlList) {
             if (mode.active && !firstMode)
                 firstMode = mode;
             if (found && mode.active) {

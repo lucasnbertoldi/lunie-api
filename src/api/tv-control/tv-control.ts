@@ -14,7 +14,15 @@ export class ControlMode {
     value: string;
     name: string;
     active?: boolean;
+    icon?: Icon;
+    color?: string;
 }
+
+export class Icon {
+    name: string;
+    value: string;
+}
+
 export const COMMAND_CHANGE_MODE: Command = { command: "change-mode", name: "Alternar Modo", type: "mode" };
 export const COMMAND_DISABLE_CONTROL: Command = { command: "disable-mode", name: "Desabilitar Controle", type: "mode" };
 

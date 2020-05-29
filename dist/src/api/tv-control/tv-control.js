@@ -9,6 +9,9 @@ exports.ControlRemoteCommand = ControlRemoteCommand;
 class ControlMode {
 }
 exports.ControlMode = ControlMode;
+class Icon {
+}
+exports.Icon = Icon;
 exports.COMMAND_CHANGE_MODE = { command: "change-mode", name: "Alternar Modo", type: "mode" };
 exports.COMMAND_DISABLE_CONTROL = { command: "disable-mode", name: "Desabilitar Controle", type: "mode" };
 exports.MODE_COMMAND_LIST = [exports.COMMAND_CHANGE_MODE, exports.COMMAND_DISABLE_CONTROL];

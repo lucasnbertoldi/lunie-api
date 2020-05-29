@@ -3,6 +3,7 @@ import { Config } from './config.model';
 import { environment } from '../../common/environment';
 import * as os from "os";
 import { logger } from '../../common/logger';
+import { MODE_LIST } from '../tv-control/tv-control';
 
 export class ConfigService {
 
@@ -13,7 +14,7 @@ export class ConfigService {
     private constructor() {
 
     }
-
+    
     getConfig(users: boolean = false): Config {
         if (!this.config.setUp) {
             try {
@@ -27,6 +28,21 @@ export class ConfigService {
             }
         }
         let config: Config = JSON.parse(JSON.stringify(this.config));
+        if (!config.modeControlList) {
+            config.modeControlList = MODE_LIST;
+        }
+        if (config.modeControlList.length == 0) {
+            config.modeControlList = MODE_LIST;
+        }
+        if (!config.modeInterfaceList) {
+            config.modeInterfaceList = MODE_LIST;
+        }
+        if (config.modeInterfaceList.length == 0) {
+            config.modeInterfaceList = MODE_LIST;
+        }
+        if (!config.commandRemoteControlList) {
+            config.commandRemoteControlList = [];
+        }
         if (!users) {
             config.userList = [];
         }

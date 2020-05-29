@@ -39,21 +39,14 @@ class ConfigRouter extends router_1.Router {
         application.get(this.basePath + "info", (req, resp, next) => {
             try {
                 let config = config_service_1.ConfigService.instance.getConfig(true);
-                if (!config.modeList) {
-                    config.modeList = tv_control_1.MODE_LIST;
-                    config_service_1.ConfigService.instance.saveConfig(config);
-                }
-                if (config.modeList.length == 0) {
-                    config.modeList = tv_control_1.MODE_LIST;
-                    config_service_1.ConfigService.instance.saveConfig(config);
-                }
                 resp.json({
                     mouseCommands: mouse_1.MOUSE_COMMAND_LIST,
                     keyboardCommands: keyboad_1.KEYBOARD_COMMAND_LIST,
                     automationCommands: automation_1.AUTOMATION_COMMAND_LIST,
                     modeCommands: tv_control_1.MODE_COMMAND_LIST,
                     commandRemoteControlList: config.commandRemoteControlList,
-                    modeList: config.modeList
+                    modeControlList: config.modeControlList,
+                    modeInterfaceList: config.modeInterfaceList
                 });
                 next();
             }
@@ -64,9 +57,6 @@ class ConfigRouter extends router_1.Router {
         application.post(this.basePath + "control-commands", (req, resp, next) => {
             try {
                 let config = config_service_1.ConfigService.instance.getConfig(true);
-                if (!config.commandRemoteControlList) {
-                    config.commandRemoteControlList = [];
-                }
                 let commandAdd = req.body;
                 if (commandAdd.commandList[0].type == "mode") {
                     if (commandAdd.commandList[0].command == tv_control_1.COMMAND_CHANGE_MODE.command) {
@@ -87,23 +77,38 @@ class ConfigRouter extends router_1.Router {
                 next(err);
             }
         });
-        application.post(this.basePath + "change-mode", (req, resp, next) => {
+        application.post(this.basePath + "change-:type-mode", (req, resp, next) => {
             try {
                 let config = config_service_1.ConfigService.instance.getConfig(true);
-                if (!config.modeList) {
-                    config.modeList = tv_control_1.MODE_LIST;
-                }
-                if (config.modeList.length == 0) {
-                    config.modeList = tv_control_1.MODE_LIST;
-                }
                 let modeChange = req.body;
-                for (let mode of config.modeList) {
-                    if (mode.value == modeChange.value) {
-                        mode.active = modeChange.active;
+                if (req.params.type == "control") {
+                    for (let mode of config.modeControlList) {
+                        if (mode.value == modeChange.value) {
+                            mode.active = modeChange.active;
+                            mode.name = modeChange.name;
+                            mode.color = modeChange.color;
+                            mode.icon = modeChange.icon;
+                            for (let c of config.commandRemoteControlList) {
+                                if (c.mode.value == mode.value) {
+                                    c.mode = mode;
+                                }
+                            }
+                        }
                     }
+                    resp.json({ modeList: config.modeControlList, commandRemoteControlList: config.commandRemoteControlList });
+                }
+                else {
+                    for (let mode of config.modeInterfaceList) {
+                        if (mode.value == modeChange.value) {
+                            mode.active = modeChange.active;
+                            mode.name = modeChange.name;
+                            mode.color = modeChange.color;
+                            mode.icon = modeChange.icon;
+                        }
+                    }
+                    resp.json({ modeList: config.modeInterfaceList });
                 }
                 config_service_1.ConfigService.instance.saveConfig(config);
-                resp.json(config.modeList);
                 next();
             }
             catch (err) {

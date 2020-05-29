@@ -42,21 +42,14 @@ export class ConfigRouter extends Router {
         application.get(this.basePath + "info", (req, resp, next) => {
             try {
                 let config: Config = ConfigService.instance.getConfig(true);
-                if (!config.modeList) {
-                    config.modeList = MODE_LIST;
-                    ConfigService.instance.saveConfig(config);
-                }
-                if (config.modeList.length == 0) {
-                    config.modeList = MODE_LIST;
-                    ConfigService.instance.saveConfig(config);
-                }
                 resp.json({
                     mouseCommands: MOUSE_COMMAND_LIST,
                     keyboardCommands: KEYBOARD_COMMAND_LIST,
                     automationCommands: AUTOMATION_COMMAND_LIST,
                     modeCommands: MODE_COMMAND_LIST,
                     commandRemoteControlList: config.commandRemoteControlList,
-                    modeList: config.modeList
+                    modeControlList: config.modeControlList,
+                    modeInterfaceList: config.modeInterfaceList
                 });
                 next();
             } catch (err) {
@@ -66,9 +59,6 @@ export class ConfigRouter extends Router {
         application.post(this.basePath + "control-commands", (req, resp, next) => {
             try {
                 let config: Config = ConfigService.instance.getConfig(true);
-                if (!config.commandRemoteControlList) {
-                    config.commandRemoteControlList = [];
-                }
                 let commandAdd: ControlRemoteCommand = req.body;
                 if (commandAdd.commandList[0].type == "mode") {
                     if (commandAdd.commandList[0].command == COMMAND_CHANGE_MODE.command) {
@@ -87,28 +77,43 @@ export class ConfigRouter extends Router {
                 next(err);
             }
         });
-        application.post(this.basePath + "change-mode", (req, resp, next) => {
+        application.post(this.basePath + "change-:type-mode", (req, resp, next) => {
             try {
                 let config: Config = ConfigService.instance.getConfig(true);
-                if (!config.modeList) {
-                    config.modeList = MODE_LIST;
-                }
-                if (config.modeList.length == 0) {
-                    config.modeList = MODE_LIST;
-                }
                 let modeChange: ControlMode = req.body;
-                for (let mode of config.modeList) {
-                    if (mode.value == modeChange.value) {
-                        mode.active = modeChange.active;
+                if (req.params.type == "control") {
+                    for (let mode of config.modeControlList) {
+                        if (mode.value == modeChange.value) {
+                            mode.active = modeChange.active;
+                            mode.name = modeChange.name;
+                            mode.color = modeChange.color;
+                            mode.icon = modeChange.icon;
+                            for (let c of config.commandRemoteControlList) {
+                                if (c.mode.value == mode.value) {
+                                    c.mode = mode;
+                                }
+                            }
+                        }
                     }
+                    resp.json({modeList:config.modeControlList, commandRemoteControlList: config.commandRemoteControlList});
+                } else {
+                    for (let mode of config.modeInterfaceList) {
+                        if (mode.value == modeChange.value) {
+                            mode.active = modeChange.active;
+                            mode.name = modeChange.name;
+                            mode.color = modeChange.color;
+                            mode.icon = modeChange.icon;
+                        }
+                    }
+                    resp.json({modeList: config.modeInterfaceList});
                 }
                 ConfigService.instance.saveConfig(config);
-                resp.json(config.modeList);
                 next();
             } catch (err) {
                 next(err);
             }
         });
+
         application.del(this.basePath + "delete-command/:code", (req, resp, next) => {
             try {
                 let config: Config = ConfigService.instance.getConfig(true);

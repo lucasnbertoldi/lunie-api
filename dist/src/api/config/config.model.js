@@ -5,7 +5,8 @@ class Config {
         this.userList = [];
         this.setUp = false;
         this.commandRemoteControlList = [];
-        this.modeList = [];
+        this.modeControlList = [];
+        this.modeInterfaceList = [];
     }
 }
 exports.Config = Config;

@@ -187,7 +187,7 @@ class TVControlService {
         let nextMode;
         let firstMode;
         let found = false;
-        for (let mode of config.modeList) {
+        for (let mode of config.modeControlList) {
             if (mode.active && !firstMode)
                 firstMode = mode;
             if (found && mode.active) {
