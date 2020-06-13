@@ -11,7 +11,7 @@ export const logger = bunyan.createLogger({
         },
         {
             level: (<any>bunyan).resolveLevel(environment.log.level),
-            path: './logs/logs.json',  // log ERROR and above to a file
+            path: environment.path +'logs/logs.json',  // log ERROR and above to a file
             period: '1d',   // daily rotation
             count: 3        // keep 3 back copies
         }

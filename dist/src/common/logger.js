@@ -19,7 +19,7 @@ exports.logger = bunyan.createLogger({
         },
         {
             level: bunyan.resolveLevel(environment_1.environment.log.level),
-            path: './logs/logs.json',
+            path: environment_1.environment.path + 'logs/logs.json',
             period: '1d',
             count: 3 // keep 3 back copies
         }

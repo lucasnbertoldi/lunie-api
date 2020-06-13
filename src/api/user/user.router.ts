@@ -14,7 +14,7 @@ export class UserRouter extends Router {
 
     private constructor() {
         super("/user/");
-    }
+    } 
 
     applyRoutes(application: restify.Server) {
         application.post(`${this.basePath}login`, (req, resp, next) => {
@@ -36,6 +36,7 @@ export class UserRouter extends Router {
                 return next(new NotAuthorizedError("O usuário " + login + " não existe!"));
             }
         });
+
         application.post(`${this.basePath}update-token`, [authorize(User.MASTER_PROFILE), (req, resp, next) => { 
             let login: string = req.body.login;
             let token: string = req.body.token;

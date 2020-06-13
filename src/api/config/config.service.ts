@@ -3,7 +3,7 @@ import { Config } from './config.model';
 import { environment } from '../../common/environment';
 import * as os from "os";
 import { logger } from '../../common/logger';
-import { MODE_LIST } from '../tv-control/tv-control';
+import { MODE_LIST } from '../control/control';
 
 export class ConfigService {
 
@@ -18,7 +18,7 @@ export class ConfigService {
     getConfig(users: boolean = false): Config {
         if (!this.config.setUp) {
             try {
-                let fileString = fs.readFileSync(environment.fileConfig, 'utf8');
+                let fileString = fs.readFileSync(environment.path + environment.fileConfig, 'utf8');
                 this.config = JSON.parse(fileString);
             } catch (err) {
                 if (err.errno == -4058) {

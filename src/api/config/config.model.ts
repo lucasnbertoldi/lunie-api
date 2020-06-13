@@ -1,5 +1,5 @@
 import { User } from "../user/user.model";
-import { ControlRemoteCommand, ControlMode } from "../tv-control/tv-control";
+import { ControlRemoteCommand, ControlMode } from "../control/control";
 
 export class Config {
 

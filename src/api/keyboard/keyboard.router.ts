@@ -23,11 +23,6 @@ export class KeyboardRouter extends WebSocketRouter {
                 KeyboardService.instance.typeText(res.text);
             }
         }));
-        socket.on(`${this.baseEventName}-select-all`, (data) => authorizeWebSocket(data).then(res => {
-            if (res) {
-                KeyboardService.instance.selectAll();
-            }
-        }));
         socket.on(`${this.baseEventName}-change-window`, (data) => authorizeWebSocket(data).then(res => {
             if (res) {
                 KeyboardService.instance.changeWindow();

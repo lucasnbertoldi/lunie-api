@@ -1,9 +1,8 @@
-import { environment } from '../../common/environment';
 import SysTray from 'systray'
 import * as fs from 'fs';
 import notifier from "node-notifier"
-import * as path from "path";
 import { logger } from '../../common/logger';
+import { environment } from '../../common/environment';
 
 export class SystemTrayService {
 
@@ -17,7 +16,7 @@ export class SystemTrayService {
 
     createTrayIcon(): void {
         logger.info("Creating system tray icon.");
-        let icon = fs.readFileSync(`img/icon.${process.platform === 'win32' ? 'ico' : 'png'}`);
+        let icon = fs.readFileSync(`${environment.path}img/icon.${process.platform === 'win32' ? 'ico' : 'png'}`);
         this.systray = new SysTray({
             menu: {
                 icon: icon.toString('base64'),

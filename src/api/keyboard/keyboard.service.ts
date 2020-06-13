@@ -25,12 +25,12 @@ export class KeyboardService {
         robot.typeString(text);
     }
 
-    selectAll(): void {
-        robot.keyToggle("control", "down");
-        setTimeout(() => {
-            robot.typeString("a");
-            robot.keyToggle("control", "up");
-        }, 200);
+    keyToggleDown(key: string): void {
+        robot.keyToggle(key, "down");
+    }
+
+    keyToggleUp(key: string): void {
+        robot.keyToggle(key, "up");
     }
 
     changeWindow(): void {

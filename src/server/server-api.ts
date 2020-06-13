@@ -30,7 +30,7 @@ export class ServerAPI {
                 this.application.use(cors.actual);
                 this.application.use(restify.plugins.bodyParser());
                 UserRouter.instance.applyRoutes(this.application);
-                ConfigRouter.instance.applyRoutes(this.application);
+                ConfigRouter.instance.applyRoutes(this.application);                
                 this.application.use(tokenParser);
                 this.application.listen(environment.serverApi.port, () => {
                     resolve(this.application);

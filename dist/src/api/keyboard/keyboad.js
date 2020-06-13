@@ -56,6 +56,7 @@ exports.KEYBOARD_COMMAND_LIST = [
     { command: 'numpad_7', name: 'Num 7', type: 'keyboard' },
     { command: 'numpad_8', name: 'Num 8', type: 'keyboard' },
     { command: 'numpad_9', name: 'Num 9', type: 'keyboard' },
+    { command: 'change_window', name: 'Alernar Janela', type: 'keyboard' },
     { command: 'A', name: 'A', type: 'keyboard' },
     { command: 'B', name: 'B', type: 'keyboard' },
     { command: 'C', name: 'C', type: 'keyboard' },

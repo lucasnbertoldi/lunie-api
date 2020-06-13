@@ -8,6 +8,8 @@ import { KeyboardRouter } from "../api/keyboard/keyboard.router";
 import { AutomationRouter } from "../api/automation/automation.router";
 import { TVControlRouter } from "../api/tv-control/tv-control-web-socket.router";
 import { logger } from "../common/logger";
+import { ControlRouter } from "../api/control/control-web-socket.router";
+import { UserWebSocket } from "../api/user/user-web-socket.router";
 
 export class ServerWebSocket {
 
@@ -28,6 +30,8 @@ export class ServerWebSocket {
                     KeyboardRouter.instance.appyEvents(socket);
                     AutomationRouter.instance.appyEvents(socket);
                     TVControlRouter.instance.appyEvents(socket);
+                    ControlRouter.instance.appyEvents(socket);
+                    UserWebSocket.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });

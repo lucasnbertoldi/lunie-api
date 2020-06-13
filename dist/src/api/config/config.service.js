@@ -11,7 +11,7 @@ const fs = __importStar(require("fs"));
 const config_model_1 = require("./config.model");
 const environment_1 = require("../../common/environment");
 const logger_1 = require("../../common/logger");
-const tv_control_1 = require("../tv-control/tv-control");
+const control_1 = require("../control/control");
 class ConfigService {
     constructor() {
         this.config = new config_model_1.Config();
@@ -19,7 +19,7 @@ class ConfigService {
     getConfig(users = false) {
         if (!this.config.setUp) {
             try {
-                let fileString = fs.readFileSync(environment_1.environment.fileConfig, 'utf8');
+                let fileString = fs.readFileSync(environment_1.environment.path + environment_1.environment.fileConfig, 'utf8');
                 this.config = JSON.parse(fileString);
             }
             catch (err) {
@@ -31,16 +31,16 @@ class ConfigService {
         }
         let config = JSON.parse(JSON.stringify(this.config));
         if (!config.modeControlList) {
-            config.modeControlList = tv_control_1.MODE_LIST;
+            config.modeControlList = control_1.MODE_LIST;
         }
         if (config.modeControlList.length == 0) {
-            config.modeControlList = tv_control_1.MODE_LIST;
+            config.modeControlList = control_1.MODE_LIST;
         }
         if (!config.modeInterfaceList) {
-            config.modeInterfaceList = tv_control_1.MODE_LIST;
+            config.modeInterfaceList = control_1.MODE_LIST;
         }
         if (config.modeInterfaceList.length == 0) {
-            config.modeInterfaceList = tv_control_1.MODE_LIST;
+            config.modeInterfaceList = control_1.MODE_LIST;
         }
         if (!config.commandRemoteControlList) {
             config.commandRemoteControlList = [];

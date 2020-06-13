@@ -5,7 +5,7 @@ import { UserService } from "../user/user.service";
 import { MOUSE_COMMAND_LIST } from "../mouse/mouse";
 import { KEYBOARD_COMMAND_LIST } from "../keyboard/keyboad";
 import { AUTOMATION_COMMAND_LIST } from "../automation/automation";
-import { ControlRemoteCommand, MODE_LIST, COMMAND_CHANGE_MODE, CHANGE_MODE, ControlMode, MODE_COMMAND_LIST, COMMAND_DISABLE_CONTROL, DISABLE_MODE } from "../tv-control/tv-control";
+import { ControlRemoteCommand, COMMAND_CHANGE_MODE, CHANGE_MODE, ControlMode, MODE_COMMAND_LIST, COMMAND_DISABLE_CONTROL, DISABLE_MODE } from "../control/control";
 import { Config } from "./config.model";
 
 export class ConfigRouter extends Router {
@@ -87,7 +87,7 @@ export class ConfigRouter extends Router {
                             mode.active = modeChange.active;
                             mode.name = modeChange.name;
                             mode.color = modeChange.color;
-                            mode.icon = modeChange.icon;
+                            mode.icon = modeChange.icon;                            
                             for (let c of config.commandRemoteControlList) {
                                 if (c.mode.value == mode.value) {
                                     c.mode = mode;
@@ -103,6 +103,7 @@ export class ConfigRouter extends Router {
                             mode.name = modeChange.name;
                             mode.color = modeChange.color;
                             mode.icon = modeChange.icon;
+                            mode.buttonRowList = modeChange.buttonRowList;
                         }
                     }
                     resp.json({modeList: config.modeInterfaceList});

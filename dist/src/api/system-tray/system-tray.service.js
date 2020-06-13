@@ -14,12 +14,13 @@ const systray_1 = __importDefault(require("systray"));
 const fs = __importStar(require("fs"));
 const node_notifier_1 = __importDefault(require("node-notifier"));
 const logger_1 = require("../../common/logger");
+const environment_1 = require("../../common/environment");
 class SystemTrayService {
     constructor() {
     }
     createTrayIcon() {
         logger_1.logger.info("Creating system tray icon.");
-        let icon = fs.readFileSync(`img/icon.${process.platform === 'win32' ? 'ico' : 'png'}`);
+        let icon = fs.readFileSync(`${environment_1.environment.path}img/icon.${process.platform === 'win32' ? 'ico' : 'png'}`);
         this.systray = new systray_1.default({
             menu: {
                 icon: icon.toString('base64'),

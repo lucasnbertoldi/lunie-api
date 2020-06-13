@@ -1,4 +1,4 @@
-import { Command } from "../automation/command";
+import { Command } from "../control/control";
 
 export const MOUSE_COMMAND_LIST: Command[] = [
     { command: 'mouse-up', name: 'Movimentar para Cima', type: 'mouse'},

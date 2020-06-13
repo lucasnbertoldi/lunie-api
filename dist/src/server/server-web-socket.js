@@ -12,6 +12,8 @@ const mouse_router_1 = require("../api/mouse/mouse.router");
 const keyboard_router_1 = require("../api/keyboard/keyboard.router");
 const automation_router_1 = require("../api/automation/automation.router");
 const tv_control_web_socket_router_1 = require("../api/tv-control/tv-control-web-socket.router");
+const control_web_socket_router_1 = require("../api/control/control-web-socket.router");
+const user_web_socket_router_1 = require("../api/user/user-web-socket.router");
 class ServerWebSocket {
     constructor() {
         this.conectionList = [];
@@ -28,6 +30,8 @@ class ServerWebSocket {
                     keyboard_router_1.KeyboardRouter.instance.appyEvents(socket);
                     automation_router_1.AutomationRouter.instance.appyEvents(socket);
                     tv_control_web_socket_router_1.TVControlRouter.instance.appyEvents(socket);
+                    control_web_socket_router_1.ControlRouter.instance.appyEvents(socket);
+                    user_web_socket_router_1.UserWebSocket.instance.appyEvents(socket);
                     socket.on('login', (data) => {
                         user_service_1.UserService.instance.setSocketOnLoggedUser(data.login, socket);
                     });

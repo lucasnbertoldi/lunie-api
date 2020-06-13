@@ -1,6 +1,21 @@
-import { Command } from "../automation/command";
+export class Command {
+    command: string;
+    name: string;
+    description?: string;
+    type: "mouse" | "keyboard" | "automation" | 'mode' = "mouse";
+    beforeDelayMs?: number = 0;
+}
 
-export class ControlRemoteCommand {
+export class ControlAction{
+    commandList: Command[];
+    mode: ControlMode;
+
+    constructor() {
+        this.commandList = [];
+    }
+}
+
+export class ControlRemoteCommand implements ControlAction {
     commandList: Command[];
     code: string;
     mode: ControlMode;
@@ -16,12 +31,41 @@ export class ControlMode {
     active?: boolean;
     icon?: Icon;
     color?: string;
+    buttonRowList?:ButtonRow[] = [];
+}
+
+export class Button {
+    icon?: Icon;
+    text?: string;
+    color?: 'primary' | 'warn' | 'accent';
+    drag?: boolean;
+    type: 'button' | 'space' | 'component';
+    info?: string;
+    value?: string;
+
+    constructor(){
+        this.type = "button";
+        this.color = "primary";
+        this.icon = new Icon();
+    }
+}
+
+export class ButtonRow {
+    size: number;
+    buttonList: Button[] = [];
 }
 
 export class Icon {
     name: string;
     value: string;
 }
+
+export const COMPONENTS: Button[] = [
+    { type: "component", info: 'Movimentar Mouse', value: "mouse-move" },
+    { type: "component", info: 'Enviar Texto', value: "input-text" },
+    { type: "component", info: 'Barra de Volume', value: "volume-bar" },
+    { type: "component", info: 'Separador', value: "separator" },
+];
 
 export const COMMAND_CHANGE_MODE: Command = { command: "change-mode", name: "Alternar Modo", type: "mode" };
 export const COMMAND_DISABLE_CONTROL: Command = { command: "disable-mode", name: "Desabilitar Controle", type: "mode" };

@@ -123,7 +123,7 @@ export class UserService {
                 return;
             }
         }
-        this.logedUserList.push({ user: userLogged, token: token, socket: null });
+        this.logedUserList.push({ user: userLogged, token: token, socket: null });        
     }
 
     public setSocketOnLoggedUser(login: string, socket: SocketIO.Socket): void {
@@ -144,7 +144,7 @@ export class UserService {
         return null;
     }
 
-    public verifyLoggedUsers(): void {
+    public verifyLoggedUsers(): void { 
         let validSocketList: SocketIO.Socket[] = [];
         for (let u of this.logedUserList) {
             try {

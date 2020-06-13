@@ -10,7 +10,7 @@ export class ServerAPP {
             try {
                 this.application = restify.createServer();
                 this.application.get('*', restify.plugins.serveStatic({
-                    directory: './public/lunie-app',
+                    directory: environment.path + environment.publicApp,
                     default: 'index.html'
                 }));
                 this.application.listen(environment.serverApp.port, () => {

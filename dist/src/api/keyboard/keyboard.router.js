@@ -18,11 +18,6 @@ class KeyboardRouter extends router_1.WebSocketRouter {
                 keyboard_service_1.KeyboardService.instance.typeText(res.text);
             }
         }));
-        socket.on(`${this.baseEventName}-select-all`, (data) => authz_handler_1.authorizeWebSocket(data).then(res => {
-            if (res) {
-                keyboard_service_1.KeyboardService.instance.selectAll();
-            }
-        }));
         socket.on(`${this.baseEventName}-change-window`, (data) => authz_handler_1.authorizeWebSocket(data).then(res => {
             if (res) {
                 keyboard_service_1.KeyboardService.instance.changeWindow();

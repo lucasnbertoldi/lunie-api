@@ -7,11 +7,34 @@ class ControlRemoteCommand {
 }
 exports.ControlRemoteCommand = ControlRemoteCommand;
 class ControlMode {
+    constructor() {
+        this.buttonRowList = [];
+    }
 }
 exports.ControlMode = ControlMode;
+class Button {
+    constructor() {
+        this.type = "button";
+        this.color = "primary";
+        this.icon = new Icon();
+    }
+}
+exports.Button = Button;
+class ButtonRow {
+    constructor() {
+        this.buttonList = [];
+    }
+}
+exports.ButtonRow = ButtonRow;
 class Icon {
 }
 exports.Icon = Icon;
+exports.COMPONENTS = [
+    { type: "component", info: 'Movimentar Mouse', value: "mouse-move" },
+    { type: "component", info: 'Enviar Texto', value: "input-text" },
+    { type: "component", info: 'Barra de Volume', value: "volume-bar" },
+    { type: "component", info: 'Separador', value: "separator" },
+];
 exports.COMMAND_CHANGE_MODE = { command: "change-mode", name: "Alternar Modo", type: "mode" };
 exports.COMMAND_DISABLE_CONTROL = { command: "disable-mode", name: "Desabilitar Controle", type: "mode" };
 exports.MODE_COMMAND_LIST = [exports.COMMAND_CHANGE_MODE, exports.COMMAND_DISABLE_CONTROL];

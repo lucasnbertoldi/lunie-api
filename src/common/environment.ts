@@ -1,6 +1,8 @@
 export const environment = {
     address: "http://localhost:",
+    path: process.env.LUNIE_PATH || '/home/lucas/Lunie/lunie-api/',
     serverApi: { port: process.env.SERVER_API_PORT || 3000 },
+    publicApp: process.env.PUBLIC_APP || 'public',
     serverWebSocket: { port: process.env.SERVER_WEB_SOCKET_PORT || 3001 },
     serverApp: { port: process.env.SERVER_APP_PORT || 3002 },
     fileConfig: process.env.CONFIG_FILE || 'config/config.json',
