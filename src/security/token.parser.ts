@@ -4,6 +4,10 @@ import { environment } from "../common/environment";
 import { UserService } from "../api/user/user.service";
 import { User } from "../api/user/user.model";
 
+type AuthenticatedRequest = restify.Request & {
+    authenticated?: User;
+};
+
 export const tokenParser: restify.RequestHandler = (req, resp, next) => {
     const token = extractTokenByRequest(req);
     if (token) {
@@ -29,12 +33,14 @@ export const extractToken: (authorization: string) => string = (authorization: s
     return token;
 }
 
-function applyBearer(req, next): (error, decoded) => void {
+function applyBearer(req: restify.Request, next: restify.Next): (error: any, decoded: any) => void {
     return (error, decoder) => {
         if (decoder) {
             let user: User = UserService.instance.getUserByLogin(decoder.sub);
-            if (user)
-                req.authenticated = user;
+            if (user) {
+                const authenticatedReq: AuthenticatedRequest = req as AuthenticatedRequest;
+                authenticatedReq.authenticated = user;
+            }
             next();
         } else {
             next();

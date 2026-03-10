@@ -4,7 +4,8 @@ const restify_errors_1 = require("restify-errors");
 const user_service_1 = require("../api/user/user.service");
 exports.authorize = (...profiles) => {
     return (req, resp, next) => {
-        if (req.authenticated !== undefined && user_service_1.UserService.instance.hasAnyProfile(req.authenticated, profiles)) {
+        const authenticatedReq = req;
+        if (authenticatedReq.authenticated !== undefined && user_service_1.UserService.instance.hasAnyProfile(authenticatedReq.authenticated, profiles)) {
             next();
         }
         else {

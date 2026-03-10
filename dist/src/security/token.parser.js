@@ -37,8 +37,10 @@ function applyBearer(req, next) {
     return (error, decoder) => {
         if (decoder) {
             let user = user_service_1.UserService.instance.getUserByLogin(decoder.sub);
-            if (user)
-                req.authenticated = user;
+            if (user) {
+                const authenticatedReq = req;
+                authenticatedReq.authenticated = user;
+            }
             next();
         }
         else {

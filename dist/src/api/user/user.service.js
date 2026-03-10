@@ -8,7 +8,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const environment_1 = require("../../common/environment");
-const bcrypt = __importStar(require("bcrypt"));
+const bcrypt = __importStar(require("bcryptjs"));
 const config_service_1 = require("../config/config.service");
 const restify_errors_1 = require("restify-errors");
 const user_model_1 = require("./user.model");

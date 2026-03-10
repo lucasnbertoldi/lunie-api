@@ -1,5 +1,5 @@
 import { environment } from "../../common/environment";
-import * as bcrypt from "bcrypt";
+import * as bcrypt from "bcryptjs";
 import { ConfigService } from "../config/config.service";
 import { Config } from "../config/config.model";
 import { BadRequestError } from "restify-errors";

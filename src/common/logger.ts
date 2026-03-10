@@ -1,5 +1,9 @@
 import * as bunyan from "bunyan";
+import * as fs from "fs";
 import { environment } from "./environment";
+
+const logPath = environment.path + 'logs/logs.json';
+fs.mkdirSync(environment.path + 'logs', { recursive: true });
 
 export const logger = bunyan.createLogger({
     // nome do log
@@ -11,7 +15,7 @@ export const logger = bunyan.createLogger({
         },
         {
             level: (<any>bunyan).resolveLevel(environment.log.level),
-            path: environment.path +'logs/logs.json',  // log ERROR and above to a file
+            path: logPath,  // log ERROR and above to a file
             period: '1d',   // daily rotation
             count: 3        // keep 3 back copies
         }
