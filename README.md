@@ -2,6 +2,25 @@
 
 API e servicos locais de um Sistema Web para controle remoto focado em automação e multimedia.
 
+## Relacao com outros projetos
+
+Este repositorio e a camada de servicos locais (backend + integracoes de sistema operacional).
+
+- Front-end relacionado: `https://github.com/lucasnbertoldi/lunie-api`
+- Papel do front-end: interface web consumindo a API HTTP e os eventos WebSocket deste servico.
+- Papel deste projeto: expor API, WebSocket e servir o app estatico (quando a build do front estiver em `public/`).
+
+Integracao entre os projetos:
+
+- API REST deste projeto: `http://localhost:3000`
+- WebSocket deste projeto: `http://localhost:3001`
+- App estatico servido por este projeto: `http://localhost:3002`
+
+Resumo da arquitetura:
+
+- Front-end envia comandos/autenticacao para API e WebSocket.
+- Este servico executa automacoes locais (mouse, teclado, som, serial, etc.) e retorna status para a interface.
+
 ## Tecnologias do projeto
 
 - Node.js + TypeScript (CommonJS)
